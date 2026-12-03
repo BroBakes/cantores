@@ -36,7 +36,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
-<script src="concerts.js?v=4"></script>
+<script src="concerts.js?v=5"></script>
 <style>
   /* -------- design tokens -------- */
   :root{
@@ -2768,7 +2768,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
         <span class="eyebrow"><span class="dot"></span>Friends of the choir</span>
         <h2 class="podrzi-sum-title">Support the <em>Cantores.</em></h2>
       </span>
-      <span class="podrzi-sum-cta"><span class="when-closed">How to give</span><span class="when-open">Close</span><span class="chev" aria-hidden="true"></span></span>
+      <span class="podrzi-sum-cta"><span class="when-closed">Donate</span><span class="when-open">Close</span><span class="chev" aria-hidden="true"></span></span>
     </summary>
     <div class="podrzi-inner">
       <div>
@@ -3023,7 +3023,9 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 (function(){
   var set = function(el){ var u = el.getAttribute('data-bg'); if(u){ el.style.backgroundImage = "url('"+u+"')"; el.removeAttribute('data-bg'); } };
   var nodes = document.querySelectorAll('[data-bg]');
-  if(!('IntersectionObserver' in window)){ nodes.forEach(set); return; }
+  var framed = false; try { framed = window.self !== window.top; } catch(e){ framed = true; }
+  // In an embedded preview the page doesn't scroll by itself, so load every photo at once.
+  if(framed || !('IntersectionObserver' in window)){ nodes.forEach(set); return; }
   var io = new IntersectionObserver(function(ents,o){ ents.forEach(function(e){ if(e.isIntersecting){ set(e.target); o.unobserve(e.target); } }); }, { rootMargin: '300px 0px' });
   nodes.forEach(function(el){ io.observe(el); });
 })();

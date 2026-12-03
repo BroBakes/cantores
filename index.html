@@ -38,7 +38,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-600-normal-latin.woff2" crossorigin="anonymous">
 <link rel="preload" href="fonts/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
-<script src="concerts.js?v=4"></script>
+<script src="concerts.js?v=5"></script>
 <style>
   /* -------- design tokens -------- */
   :root{
@@ -3050,7 +3050,9 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 (function(){
   var set = function(el){ var u = el.getAttribute('data-bg'); if(u){ el.style.backgroundImage = "url('"+u+"')"; el.removeAttribute('data-bg'); } };
   var nodes = document.querySelectorAll('[data-bg]');
-  if(!('IntersectionObserver' in window)){ nodes.forEach(set); return; }
+  var framed = false; try { framed = window.self !== window.top; } catch(e){ framed = true; }
+  // In an embedded preview the page doesn't scroll by itself, so load every photo at once.
+  if(framed || !('IntersectionObserver' in window)){ nodes.forEach(set); return; }
   var io = new IntersectionObserver(function(ents,o){ ents.forEach(function(e){ if(e.isIntersecting){ set(e.target); o.unobserve(e.target); } }); }, { rootMargin: '300px 0px' });
   nodes.forEach(function(el){ io.observe(el); });
 })();
