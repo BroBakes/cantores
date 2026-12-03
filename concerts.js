@@ -14,6 +14,7 @@
         '<div class="place italic">' + ev.venue[lang] + '</div>' +
         (ev.addressLine ? '<div class="place italic" style="font-size:.78em;line-height:1.35;margin:4px 0 10px;opacity:.85;display:flex;gap:6px;align-items:flex-start"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;margin-top:.2em"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>' + ev.addressLine + '</span></div>' : '') +
         '<div class="time"' + '' + '>' + ev.time[lang] + '</div>' +
+        (ev.tickets ? '<div class="time tickets" style="margin-top:6px;opacity:.85">' + ev.tickets[lang] + '</div>' : '') +
       '</div>';
     return div;
   }
@@ -39,7 +40,7 @@
       if (d < today) return;
       var loc = { '@type': 'Place', name: stripHtml(ev.venue[lang]) };
       if (ev.address) loc.address = { '@type': 'PostalAddress', streetAddress: ev.address.streetAddress, addressLocality: ev.address.addressLocality, postalCode: ev.address.postalCode, addressCountry: ev.address.addressCountry };
-      graph['@graph'].push({
+      var node = {
         '@type': 'MusicEvent',
         '@id': pagePrefix + '/#event-' + ev.date,
         name: stripHtml(ev.title[lang]),
@@ -51,7 +52,11 @@
         performer: { '@id': siteBase + '/#musicgroup' },
         url: pageUrl,
         inLanguage: lang
-      });
+      };
+      if (ev.performer) node.performer = { '@type': 'MusicGroup', name: ev.performer };
+      if (ev.price === 0) node.isAccessibleForFree = true;
+      else if (typeof ev.price === 'number') node.offers = { '@type': 'Offer', price: ev.price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: pageUrl };
+      graph['@graph'].push(node);
     });
     script.textContent = JSON.stringify(graph);
   }
