@@ -2002,7 +2002,8 @@
 
   footer .footer-follow{
     text-align: center;
-    margin: 0 calc(var(--gut) * -1) 20px;
+    margin-bottom: 20px;
+    width: 100%;
     padding: 24px var(--gut) 22px;
     background: #0a0807;
     border-top: 1px solid rgba(197,165,114,0.18);
@@ -2146,7 +2147,7 @@
     footer .kontakt-block ul{ align-items: flex-start; }
     footer .kontakt-block li.k-contact{ justify-content: flex-start; align-items: flex-start; gap: 9px; }
     footer .kontakt-block li.k-contact svg{ margin-top: 3px; }
-    footer .kontakt-block li.k-addr span{ border-bottom: none; padding-bottom: 0; white-space: nowrap; font-size: clamp(12px, 3.6vw, 15px); }
+    footer .kontakt-block li.k-addr span{ border-bottom: none; padding-bottom: 0; white-space: normal; font-size: clamp(12px, 3.6vw, 15px); }
     footer .kontakt-block li.k-contact:not(.k-addr) a{ font-size: 13px; }
     footer .kontakt-block li.k-addr{ align-items: center; font-weight: 700; }
     footer .kontakt-block li.k-contact a{ font-weight: 700; }
@@ -2156,6 +2157,8 @@
     footer .ornament{ margin-bottom: 18px; font-size: 16px }
     footer .footer-follow{ margin-bottom: 20px; padding: 22px var(--gut) 20px; }
     footer .meta{ padding: 12px 0 16px; font-size: 11px; letter-spacing: 0.06em; justify-content: center; }
+    footer .meta > div{ white-space: normal; text-align: center; line-height: 2.2 }
+    footer .meta > div a, footer .meta #cc-settings-link{ white-space: nowrap }
 
     .postani .head .right .lead{ font-size: 18px; line-height: 1.45; }
     .postani .cta-line{ margin-top: 26px; padding-top: 20px; gap: 10px 16px; }
