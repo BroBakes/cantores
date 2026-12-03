@@ -38,7 +38,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-600-normal-latin.woff2" crossorigin="anonymous">
 <link rel="preload" href="fonts/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
-<script src="concerts.js?v=3"></script>
+<script src="concerts.js?v=4"></script>
 <style>
   /* -------- design tokens -------- */
   :root{
@@ -325,8 +325,25 @@
   }
   .mobile-menu li a:hover::before,
   .mobile-menu li a:active::before{ width: 18px }
+  .mobile-menu .mm-social{
+    display: flex;
+    gap: 6px;
+    margin-top: 28px;
+    margin-left: -12px;
+  }
+  .mobile-menu .mm-social a{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px; height: 44px;
+    color: var(--ivory-soft);
+    transition: color .25s ease;
+  }
+  .mobile-menu .mm-social a:hover,
+  .mobile-menu .mm-social a:active,
+  .mobile-menu .mm-social a:focus-visible{ color: var(--gold) }
   .mobile-menu .mm-footer{
-    margin-top: 40px;
+    margin-top: 28px;
     padding-top: 24px;
     border-top: 1px solid rgba(197,165,114,0.18);
     display: flex;
@@ -1417,6 +1434,48 @@
     --gold-warm: #7a5a1f; /* darkened for AA contrast on this light panel */
   }
   .postani .head .right{ padding-bottom: 4px }
+
+  /* -------- PODRŽITE NAS (donacije) -------- */
+  section.podrzi{ background: #ebe1cf; border-top: 1px solid rgba(107,78,38,0.22); padding: clamp(32px, 4vw, 56px) 0 }
+  .podrzi-details > summary{ list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap }
+  .podrzi-details > summary::-webkit-details-marker{ display: none }
+  .podrzi-details > summary:focus-visible{ outline: 2px solid #6b4e26; outline-offset: 8px }
+  .podrzi-sum-text{ display: flex; flex-direction: column; gap: 14px }
+  .podrzi-sum-title{ margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; color: #1a1310 }
+  .podrzi-sum-title em{ font-style: italic; color: #6b4e26 }
+  .podrzi-sum-cta{ display: inline-flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5d2730; border: 1px solid rgba(93,39,48,0.5); border-radius: 40px; padding: 12px 20px; min-height: 44px; box-sizing: border-box; transition: background .25s ease, color .25s ease }
+  .podrzi-details > summary:hover .podrzi-sum-cta{ background: #5d2730; color: #f6f0e1 }
+  .podrzi-sum-cta .chev{ width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s ease }
+  .podrzi-details[open] .podrzi-sum-cta .chev{ transform: translateY(2px) rotate(-135deg) }
+  .podrzi-sum-cta .when-open{ display: none }
+  .podrzi-details[open] .podrzi-sum-cta .when-open{ display: inline }
+  .podrzi-details[open] .podrzi-sum-cta .when-closed{ display: none }
+  .podrzi-details[open] .podrzi-inner{ margin-top: clamp(32px, 4vw, 56px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid rgba(107,78,38,0.22) }
+  section.podrzi .eyebrow{ color: #6b4e26 }
+  section.podrzi .eyebrow .dot{ background: #6b4e26 }
+  section.podrzi .section-title{ color: #1a1310 }
+  section.podrzi .lead{ color: #2a1f15 }
+  .podrzi-inner{ display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: start }
+  .podrzi-note{ margin-top: 28px; font-family: var(--body); font-size: 17px; line-height: 1.55; color: #4a3a28; max-width: 520px }
+  .podrzi-note a{ color: #1a1310; border-bottom: 1px solid #6b4e26; text-decoration: none }
+  .podrzi-note a:hover{ color: #5d2730 }
+  .podrzi-card{ background: #f6f0e1; border: 1px solid rgba(138,107,60,0.45); padding: clamp(28px, 4vw, 44px) }
+  .podrzi-card dl{ margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 14px 24px; align-items: baseline }
+  .podrzi-card dt{ font-family: var(--serif); font-weight: 500; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #6b4e26 }
+  .podrzi-card dd{ margin: 0; font-family: var(--serif); font-size: clamp(17px, 1.4vw, 20px); color: #1a1310; overflow-wrap: anywhere }
+  .podrzi-card .iban{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em }
+  .podrzi-copy{ font: inherit; font-family: var(--serif); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #5d2730; background: transparent; border: 1px solid rgba(93,39,48,0.5); border-radius: 40px; padding: 8px 14px; min-height: 36px; cursor: pointer; transition: background .25s ease, color .25s ease }
+  .podrzi-copy:hover, .podrzi-copy:focus-visible{ background: #5d2730; color: #f6f0e1 }
+  .podrzi-code{ margin: 32px 0 0; padding-top: 28px; border-top: 1px solid rgba(138,107,60,0.3) }
+  .podrzi-code img{ display: block; width: 100%; max-width: 420px; height: auto; background: #fff; padding: 14px; box-sizing: border-box }
+  .podrzi-code figcaption{ margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 16px; color: #4a3a28 }
+  @media (max-width: 860px){
+    .podrzi-inner{ grid-template-columns: 1fr }
+  }
+  @media (max-width: 480px){
+    .podrzi-card dl{ grid-template-columns: 1fr; gap: 4px }
+    .podrzi-card dd{ margin-bottom: 12px }
+  }
   /* halo is no longer needed since head sits inside a parchment panel */
 
   .postani .cta-line{
@@ -2271,6 +2330,13 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <li><a href="#prostor">Prostor</a></li>
       <li><a href="#postani">Postani Cantor</a></li>
     </ul>
+    <div class="mm-social">
+      <a href="https://www.instagram.com/cantores_sancti_marci" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.youtube.com/@choircantoressanctimarci" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M22 8.5c0-1.5-1-2.5-2.5-2.7C17.5 5.5 12 5.5 12 5.5s-5.5 0-7.5.3C3 6 2 7 2 8.5 1.8 10 1.8 12 1.8 12s0 2 .2 3.5c0 1.5 1 2.5 2.5 2.7 2 .3 7.5.3 7.5.3s5.5 0 7.5-.3c1.5-.2 2.5-1.2 2.5-2.7.2-1.5.2-3.5.2-3.5s0-2-.2-3.5z"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://open.spotify.com/artist/1IurE5dOD48I1V6AYUjDNi" target="_blank" rel="noopener" aria-label="Spotify"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7 9.5c3-1 7-1 10.5.5"/><path d="M7.5 13c2.5-.7 5.5-.5 8.5.8"/><path d="M8 16c2-.5 4-.4 6 .5"/></svg></a>
+      <a href="https://www.facebook.com/cantores.sancti.marci/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M14.5 8.5h-1.2c-.7 0-1.3.6-1.3 1.3V12h2.5"/><path d="M9.5 12.5H14"/><path d="M12 12v8"/></svg></a>
+      <a href="https://www.tiktok.com/@cantores_sancti_marci" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a>
+    </div>
     <div class="mm-footer">
       <span>Zagreb · Anno 2026</span>
       <div class="lang-toggle" role="group" aria-label="Jezik / Language">
@@ -2646,7 +2712,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 <!-- ===================== ISTAKNUTA IZVEDBA ===================== -->
 <section class="feature" id="izvedba" data-screen-label="06 Istaknuta Izvedba">
   <div class="stage yt-embed" data-yt="z_22bhg67fg">
-    <div class="media" style="background-image: url('https://i.ytimg.com/vi/z_22bhg67fg/maxresdefault.jpg')"></div>
+    <div class="media" style="background-image: url('media/video-veni-emmanuel.jpg')"></div>
     <div class="scrim"></div>
 
     <div class="top-meta reveal">
@@ -2715,6 +2781,54 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     </div>
   </div>
 </section>
+
+<!-- ===================== PODRŽITE NAS ===================== -->
+<section class="podrzi" id="podrzi" data-screen-label="08 Podržite nas">
+  <div class="wrap">
+    <details class="podrzi-details">
+    <summary>
+      <span class="podrzi-sum-text">
+        <span class="eyebrow"><span class="dot"></span>Prijatelji zbora</span>
+        <h2 class="podrzi-sum-title">Podržite <em>Cantores.</em></h2>
+      </span>
+      <span class="podrzi-sum-cta"><span class="when-closed">Kako donirati</span><span class="when-open">Zatvori</span><span class="chev" aria-hidden="true"></span></span>
+    </summary>
+    <div class="podrzi-inner">
+      <div>
+        <p class="lead" style="margin-top: 0; max-width: 540px">
+          Cantores Sancti Marci djeluje u okviru neprofitnog Oratorijskog
+          društva crkve svetoga Marka. Vaš prilog pomaže nam nabaviti nove
+          partiture, angažirati soliste i orkestar te i dalje pjevati na
+          koncertima otvorenima za sve.
+        </p>
+        <p class="podrzi-note">
+          Za sponzorstva i suradnje javite nam se na
+          <a href="mailto:cantores.sancti.marci@gmail.com">cantores.sancti.marci@gmail.com</a>.
+        </p>
+      </div>
+      <div class="podrzi-card">
+        <dl>
+          <dt>Primatelj</dt>
+          <dd>Oratorijsko društvo crkve svetoga Marka</dd>
+          <dt>IBAN</dt>
+          <dd class="iban"><span id="podrzi-iban">HR47 2340 0091 1105 9370 5</span>
+            <button type="button" class="podrzi-copy" data-copy="HR4723400091110593705" data-done="Kopirano">Kopiraj</button></dd>
+          <dt>BIC</dt>
+          <dd>PBZGHR2X</dd>
+          <dt>OIB</dt>
+          <dd>99029223761</dd>
+          <dt>Opis</dt>
+          <dd>Donacija za Cantores Sancti Marci</dd>
+        </dl>
+        <figure class="podrzi-code">
+          <img src="media/donacija-hub3.svg" width="444" height="96" alt="2D barkod za uplatu donacije Oratorijskom društvu crkve svetoga Marka">
+          <figcaption>Skenirajte barkod u aplikaciji svoje banke i upišite iznos.</figcaption>
+        </figure>
+      </div>
+    </div>
+    </details>
+  </div>
+</section>
 </main>
 
 <!-- ===================== FOOTER ===================== -->
@@ -2738,14 +2852,6 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <path d="M12 12v8"/>
       </svg>
       </a></li>
-      <!-- TikTok: dodati href kad kanal bude otvoren, zatim otkomentirati
-      <li><a href="#" aria-label="TikTok" title="TikTok">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M14 4v9.5a3.5 3.5 0 1 1-3.5-3.5"/>
-      <path d="M14 4c.4 2.2 1.8 3.8 4 4"/>
-      </svg>
-      </a></li>
-      -->
       <li><a href="https://www.youtube.com/@choircantoressanctimarci" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube · Kanal ansambla">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
       <path d="M22 8.5c0-1.5-1-2.5-2.5-2.7C17.5 5.5 12 5.5 12 5.5s-5.5 0-7.5.3C3 6 2 7 2 8.5 1.8 10 1.8 12 1.8 12s0 2 .2 3.5c0 1.5 1 2.5 2.5 2.7 2 .3 7.5.3 7.5.3s5.5 0 7.5-.3c1.5-.2 2.5-1.2 2.5-2.7.2-1.5.2-3.5.2-3.5s0-2-.2-3.5z"/>
@@ -2791,7 +2897,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     </div>
     <div class="meta">
       <div>© 2026 · Cantores Sancti Marci · Zagreb</div>
-      <div><a href="press-kit.html">Press kit</a> &middot; <a href="/privatnost">Pravila privatnosti</a> &middot; <button id="cc-settings-link"><span>Postavke kolačića</span></button></div>
+      <div><a href="#podrzi">Podržite nas</a> &middot; <a href="press-kit.html">Press kit</a> &middot; <a href="/privatnost">Pravila privatnosti</a> &middot; <button id="cc-settings-link"><span>Postavke kolačića</span></button></div>
     </div>
   </div>
 </footer>
@@ -2799,6 +2905,22 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 <script>
   // ---- concerts render from shared data source (also feeds MusicEvent JSON-LD)
   if (window.renderConcerts) renderConcerts('hr');
+
+  // ---- donations: open the panel when someone follows a link to it
+  const podrziDetails = document.querySelector('.podrzi-details');
+  const openPodrzi = () => { if (podrziDetails) podrziDetails.open = true; };
+  if (location.hash === '#podrzi') openPodrzi();
+  window.addEventListener('hashchange', () => { if (location.hash === '#podrzi') openPodrzi(); });
+  document.querySelectorAll('a[href="#podrzi"]').forEach(a => a.addEventListener('click', openPodrzi));
+
+  // ---- donations: copy IBAN
+  document.querySelectorAll('.podrzi-copy').forEach(btn => {
+    const label = btn.textContent;
+    btn.addEventListener('click', () => {
+      const done = () => { btn.textContent = btn.dataset.done; setTimeout(() => { btn.textContent = label; }, 2000); };
+      try { navigator.clipboard.writeText(btn.dataset.copy).then(done, () => {}); } catch (e) {}
+    });
+  });
 
   // ---- hamburger / mobile menu
   const hamburger = document.getElementById('hamburger');
