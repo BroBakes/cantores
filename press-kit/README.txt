@@ -48,4 +48,4 @@ E-pošta:  cantores.sancti.marci@gmail.com
 Adresa:   Trg sv. Marka 5, 10000 Zagreb, Hrvatska
 Web:      cantoressanctimarci.hr
 
-© 2026 Cantores Sancti Marci · Zagreb
+© 2026 Cantores sancti Marci · Zagreb
