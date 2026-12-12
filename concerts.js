@@ -14,7 +14,9 @@
         '<div class="place italic">' + ev.venue[lang] + '</div>' +
         (ev.addressLine ? '<div class="place italic" style="font-size:.78em;line-height:1.35;margin:4px 0 10px;opacity:.85;display:flex;gap:6px;align-items:flex-start"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;margin-top:.2em"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>' + ev.addressLine + '</span></div>' : '') +
         '<div class="time"' + '' + '>' + ev.time[lang] + '</div>' +
-        (ev.tickets ? '<div class="time tickets" style="margin-top:6px;opacity:.85">' + ev.tickets[lang] + '</div>' : '') +
+        (ev.tickets ? (ev.price === 0
+          ? '<div class="tickets-free" style="margin-top:12px"><span style="display:inline-flex;align-items:center;gap:8px;padding:7px 14px 6px;border:1px solid rgba(63,82,50,0.55);border-radius:40px;background:rgba(63,82,50,0.08);color:#3f5232;font-family:var(--serif);font-style:normal;font-size:12px;line-height:1;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>' + ev.tickets[lang] + '</span></div>'
+          : '<div class="time tickets" style="margin-top:8px;opacity:1;color:#3d2e1f">' + ev.tickets[lang] + '</div>') : '') +
       '</div>';
     return div;
   }
