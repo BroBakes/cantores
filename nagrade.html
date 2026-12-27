@@ -628,9 +628,10 @@
 <!-- ===================== FOOTER ===================== -->
 <footer class="mini">
   <div class="links"><a href="/privatnost">Pravila privatnosti</a></div>
-  <span class="credit">© 2026</span>
+  <span class="credit">© <span class="js-year">2026</span></span>
   Cantores sancti Marci · Zagreb
 </footer>
 
+<script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>

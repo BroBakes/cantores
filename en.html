@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cantores sancti Marci — Oratorio Choir of St. Mark's Church, Zagreb</title>
-<meta name="description" content="Cantores sancti Marci — oratorio choir of St. Mark's Church in Zagreb, dedicated to sacred and early music. Concerts, liturgical performances, and auditions for the 2027 season.">
+<meta name="description" content="Cantores sancti Marci — oratorio choir of St. Mark's Church in Zagreb, dedicated to sacred and early music. Concerts, liturgical performances, and auditions for the 2027/28 season.">
 <link rel="canonical" href="https://cantoressanctimarci.hr/en">
 <link rel="alternate" hreflang="hr" href="https://cantoressanctimarci.hr/">
 <link rel="alternate" hreflang="en" href="https://cantoressanctimarci.hr/en">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Cantores sancti Marci">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Cantores sancti Marci — Oratorio Choir of St. Mark's Church, Zagreb">
-<meta property="og:description" content="Cantores sancti Marci — oratorio choir of St. Mark's Church in Zagreb, dedicated to sacred and early music. Concerts, liturgical performances, and auditions for the 2027 season.">
+<meta property="og:description" content="Cantores sancti Marci — oratorio choir of St. Mark's Church in Zagreb, dedicated to sacred and early music. Concerts, liturgical performances, and auditions for the 2027/28 season.">
 <meta property="og:image" content="https://cantoressanctimarci.hr/media/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cantores sancti Marci — koncert u Crkvi svetog Marka">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cantores sancti Marci — Oratorio Choir of St. Mark's Church, Zagreb">
-<meta name="twitter:description" content="Cantores sancti Marci — oratorio choir of St. Mark's Church in Zagreb, dedicated to sacred and early music. Concerts, liturgical performances, and auditions for the 2027 season.">
+<meta name="twitter:description" content="Cantores sancti Marci — oratorio choir of St. Mark's Church in Zagreb, dedicated to sacred and early music. Concerts, liturgical performances, and auditions for the 2027/28 season.">
 <meta name="twitter:image" content="https://cantoressanctimarci.hr/media/og-image.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -36,7 +36,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
-<script src="concerts.js?v=6"></script>
+<script src="concerts.js?v=7"></script>
 <style>
   /* -------- design tokens -------- */
   :root{
@@ -2306,7 +2306,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <li><a href="#postani">Join the Cantores</a></li>
   </ul>
   <div class="meta">
-    <span>Zagreb · Anno 2026</span>
+    <span>Zagreb · Anno <span class="js-year">2026</span></span>
     <span class="lang"><a href="/" style="color:inherit">HR</a>/<span>EN</span></span>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
@@ -2332,7 +2332,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <a href="https://www.tiktok.com/@cantores_sancti_marci" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a>
     </div>
     <div class="mm-footer">
-      <span>Zagreb · Anno 2026</span>
+      <span>Zagreb · Anno <span class="js-year">2026</span></span>
       <div class="lang-toggle" role="group" aria-label="Jezik / Language">
         <a class="seg" href="/">HR</a>
         <span class="seg active" aria-current="true">EN</span>
@@ -2383,7 +2383,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <div>
         <div class="eyebrow reveal"><span class="dot"></span>Concerts &middot; §i</div>
         <h2 class="section-title display reveal" style="margin-top: 24px">
-          Performances<br><em>· 2026/27</em>
+          Performances<br><em>· 2027</em>
         </h2>
       </div>
       <div class="right reveal" style="--rd: .15s">
@@ -2746,7 +2746,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       </div>
       <div class="right reveal" style="--rd: .15s">
         <p class="lead" style="max-width: 520px">
-          Auditions for the 2027 season are now open.
+          Auditions for the 2027/28 season are now open.
           We welcome singers who are eager to explore sacred and early music
           in a collaborative ensemble dedicated to musical excellence.
         </p>
@@ -2871,7 +2871,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       </div>
     </div>
     <div class="meta">
-      <div>© 2026 · Cantores sancti Marci · Zagreb</div>
+      <div>© <span class="js-year">2026</span> · Cantores sancti Marci · Zagreb</div>
       <div><a href="#podrzi">Support us</a> &middot; <a href="press-kit.html">Press kit</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <button id="cc-settings-link"><span>Cookie Settings</span></button></div>
     </div>
   </div>
@@ -3066,5 +3066,6 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
   if(settingsLink) settingsLink.addEventListener('click', show);
 })();
 </script>
+<script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>

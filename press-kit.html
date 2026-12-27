@@ -307,7 +307,7 @@
         <div class="val" style="margin-top:2mm"><a href="https://cantoressanctimarci.hr">cantoressanctimarci.hr</a></div>
       </div>
     </div>
-    <div class="foot-note">© 2026 Cantores sancti Marci · Zagreb — Medijski paket / Press Kit</div>
+    <div class="foot-note">© <span class="js-year">2026</span> Cantores sancti Marci · Zagreb — Medijski paket / Press Kit</div>
   </div>
 </section>
 
@@ -322,5 +322,6 @@
   </svg>
 </template>
 
+<script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>

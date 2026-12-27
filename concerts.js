@@ -70,6 +70,8 @@
       var today = new Date(); today.setHours(0,0,0,0);
       var prevYear = null;
       data.forEach(function(ev){
+        // past concerts are not shown, so they get no year heading either
+        if (new Date(ev.date + 'T00:00:00') < today) return;
         var y = ev.date.slice(0,4);
         if (y !== prevYear) {
           var sep = document.createElement('div');
